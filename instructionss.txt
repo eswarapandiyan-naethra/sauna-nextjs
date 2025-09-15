@@ -1,5 +1,38 @@
-test new test
-
-DFG
-DFGFDGFDG
-FD
+Sauna Specialiste/
+│── public/                # Static files (images, icons, fonts, etc.)
+│── src/                   # All application source code
+│    ├── app/              # If using Next.js App Router (Next.js 13+)
+│    │    ├── layout.tsx   # Root layout
+│    │    ├── page.tsx     # Home page
+│    │    ├── (routes)/    # Grouped routes
+│    │    │    ├── products/
+│    │    │    │    ├── page.tsx          # Product listing page
+│    │    │    │    ├── [id]/page.tsx     # Product details
+│    │    │    ├── cart/page.tsx          # Cart
+│    │    │    ├── checkout/page.tsx      # Checkout
+│    │    │    ├── auth/                  # Login/Register
+│    │    │    ├── profile/               # User profile/orders
+│    │    │    ├── admin/                 # Admin dashboard
+│    │    │
+│    │    ├── api/          # API routes (Next.js server functions)
+│    │
+│    ├── components/        # Reusable UI components
+│    │    ├── ui/           # Generic UI (buttons, modals, forms)
+│    │    ├── layout/       # Navbar, Footer, Sidebar
+│    │    ├── product/      # ProductCard, ProductList, ProductFilter
+│    │    ├── cart/         # CartItem, CartSummary
+│    │
+│    ├── hooks/             # Custom React hooks (e.g., useCart, useAuth)
+│    ├── context/           # React Context providers (CartContext, AuthContext)
+│    ├── lib/               # Utility functions (formatPrice, API client)
+│    ├── services/          # API calls (products, users, orders)
+│    ├── store/             # State management (Zustand/Redux)
+│    ├── types/             # TypeScript types/interfaces
+│    ├── styles/            # Global CSS, Tailwind config, theme
+│    ├── config/            # Site config (API base URL, constants)
+│    ├── middleware.ts      # Auth middleware, route protection
+│
+│── .env.local              # Environment variables
+│── next.config.js
+│── package.json
+│── tsconfig.json
