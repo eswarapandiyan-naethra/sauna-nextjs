@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.bg-green-700{
+  background-color: #3b5b30 !important;
+}
