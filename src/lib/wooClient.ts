@@ -20,3 +20,52 @@ export const wpClient = axios.create({
 export const apiClient = axios.create({
   baseURL: `${baseURL}/wp-json`,
 });
+
+// Attach client-side loading interceptors
+function attachLoadingInterceptors(instance: typeof wcClient) {
+  // Only run in browser; SSR shouldn't manipulate client store
+  if (typeof window === "undefined") return;
+
+  // Lazy import to avoid SSR issues
+  // eslint-disable-next-line @typescript-eslint/consistent-type-imports
+  let start: (() => void) | null = null;
+  // eslint-disable-next-line @typescript-eslint/consistent-type-imports
+  let stop: (() => void) | null = null;
+
+  const ensureStore = async () => {
+    if (!start || !stop) {
+      const mod = await import("@/store/loadingStore");
+      start = mod.useGlobalLoading.getState().start;
+      stop = mod.useGlobalLoading.getState().stop;
+    }
+  };
+
+  instance.interceptors.request.use(async (config) => {
+    try {
+      await ensureStore();
+      start && start();
+    } catch {}
+    return config;
+  });
+
+  instance.interceptors.response.use(
+    async (response) => {
+      try {
+        await ensureStore();
+        stop && stop();
+      } catch {}
+      return response;
+    },
+    async (error) => {
+      try {
+        await ensureStore();
+        stop && stop();
+      } catch {}
+      return Promise.reject(error);
+    }
+  );
+}
+
+attachLoadingInterceptors(wpClient);
+attachLoadingInterceptors(wcClient);
+attachLoadingInterceptors(apiClient);

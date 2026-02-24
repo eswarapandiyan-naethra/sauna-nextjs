@@ -12,6 +12,7 @@ interface CartState {
   items: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: number) => void;
+  updateQty: (id: number, qty: number) => void;
   clearCart: () => void;
 }
 
@@ -32,6 +33,12 @@ export const useCartStore = create<CartState>((set) => ({
   removeFromCart: (id) =>
     set((state) => ({
       items: state.items.filter((i) => i.id !== id),
+    })),
+  updateQty: (id, qty) =>
+    set((state) => ({
+      items: state.items
+        .map((i) => (i.id === id ? { ...i, qty } : i))
+        .filter((i) => i.qty > 0),
     })),
   clearCart: () => set({ items: [] }),
 }));

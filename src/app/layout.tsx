@@ -5,6 +5,10 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
 import "swiper/css/zoom";
+import TopLoader from "@/components/ui/TopLoader";
+import Announcement from "@/components/ui/AnnouncementSection";
+import HeaderServer from "@/components/ui/HeaderServer";
+// import Header from "@/components/ui/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +22,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "New Sauna App",
-  description: "Enjoy an effortless experience with fully equipped DIY sauna packages, designed to fit your lifestyle at home",
+  description:
+    "Enjoy an effortless experience with fully equipped DIY sauna packages, designed to fit your lifestyle at home",
 };
 
 export default function RootLayout({
@@ -29,6 +34,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="hydrated">
       <body>
+        <TopLoader />
+        {/*Announcement Section */}
+        <Announcement />
+        {/* Header */}
+        {/* <Header /> */}
+        <HeaderServer />
         {children}
       </body>
     </html>

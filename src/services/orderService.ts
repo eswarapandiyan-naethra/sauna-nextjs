@@ -1,6 +1,6 @@
-import wooClient from "@/lib/wooClient";
+import { wcClient } from "@/lib/wooClient";
 
 export async function createOrder(orderData: any) {
-  const { data } = await wooClient.post("/orders", orderData);
+  const { data } = await wcClient.post("/orders", orderData);
   return data;
 }
